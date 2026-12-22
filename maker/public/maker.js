@@ -2,7 +2,17 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const pair = t => `<div class="pair"><p lang="es">${esc(t?.es)}</p><p>${esc(t?.en)}</p></div>`;
 const START_WITH = ['Key details: who did what', 'Tracking feelings', 'Word meaning in context'];
-let story;
+let story, run = 0;
+
+// "questions.2.options.1" -> "Question 3, choice 2"
+function place(where) {
+  const [group, i, part, j] = where.split('.');
+  if (group === 'paragraphs') return `Paragraph ${+i + 1}`;
+  if (group !== 'questions') return group === 'title' ? 'Title' : 'Intro';
+  const names = { prompt: 'question text', quote: 'quotation', hint: 'hint', why: 'explanation', options: `choice ${+j + 1}` };
+  return `Question ${+i + 1}, ${names[part]}`;
+}
+const at = where => where.split('.').reduce((value, key) => value?.[key], story);
 
 async function call(path, data) {
   const response = await fetch(path, data && { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) });
@@ -32,13 +42,48 @@ $('ask').onsubmit = async event => {
       skills: [...document.querySelectorAll('#skills input:checked')].map(i => i.value) });
     story = result.story;
     preview(result.problems);
+    if (result.problems.length) resetCheck('Fix the problems above, then run the check.'); else checkSpanish();
     $('status').textContent = result.problems.length ? 'The story needs fixes before you can save it.' : 'Ready to review. Read it all before you approve it.';
     $('rTitle').focus();
   } catch (error) { $('status').textContent = error.message; }
   $('make').disabled = false;
 };
+function resetCheck(message) {
+  run++; // ignore any check still in progress
+  $('notes').innerHTML = '';
+  $('checked').textContent = message;
+  $('recheck').disabled = false;
+}
+async function checkSpanish() {
+  resetCheck('Checking the Spanish, the translation and the quiz. This can take a minute.');
+  const mine = run;
+  $('recheck').disabled = true;
+  try {
+    const { notes } = await call('/api/check', { story });
+    if (mine !== run) return;
+    $('checked').textContent = notes.length ? `${notes.length} ${notes.length === 1 ? 'thing' : 'things'} to look at.` : 'No problems found. This check can miss mistakes.';
+    $('notes').innerHTML = notes.map((n, i) => `<li><strong>${esc(place(n.where))}: ${esc(n.kind)}</strong><p>${esc(n.problem)}</p>
+      ${n.fix ? `<p>Suggested text:</p>${pair(n.fix)}<button type="button" class="alt" data-fix="${i}">Use this fix<span class="sr"> for ${esc(place(n.where))}</span></button>` : ''}</li>`).join('');
+    $('notes').onclick = event => {
+      const button = event.target.closest('[data-fix]');
+      if (!button) return;
+      const { where, fix } = notes[button.dataset.fix];
+      Object.assign(at(where), fix);
+      preview();
+      button.textContent = 'Fix used';
+      button.disabled = true;
+      $('checked').textContent = `${place(where)} updated. When you finish, check again.`;
+      $('checked').tabIndex = -1;
+      $('checked').focus();
+    };
+  } catch (error) {
+    if (mine === run) $('checked').textContent = `The check did not run. ${error.message}`;
+  }
+  if (mine === run) $('recheck').disabled = false;
+}
+$('recheck').onclick = checkSpanish;
 $('apply').onclick = () => {
-  try { const edited = JSON.parse($('raw').value); story = edited; preview(); $('saved').textContent = 'Preview updated.'; }
+  try { const edited = JSON.parse($('raw').value); story = edited; preview(); resetCheck('You edited the text. Check again before you approve it.'); $('saved').textContent = 'Preview updated.'; }
   catch (error) { $('saved').textContent = `That is not valid JSON: ${error.message}`; }
 };
 $('save').onclick = async () => {

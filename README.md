@@ -21,9 +21,12 @@ Run `npm test` to check every story file.
 
 1. Copy `.env.example` to `.env` and add a Gemini API key.
 2. Run `npm start` and open the story maker.
-3. Describe an idea, then read the whole story and answer key.
-4. Approve it. The story is saved to `site/stories/`.
-5. Commit and push. The live site updates.
+3. Describe an idea. A second Gemini request then checks the Spanish, the translation and the quiz, and explains any problems in English.
+4. Use the suggested fixes you agree with, then read the whole story and answer key.
+5. Approve it. The story is saved to `site/stories/`.
+6. Commit and push. The live site updates.
+
+The check can miss mistakes. Ask a Spanish reader to look at a story now and then.
 
 ## Deploy
 
@@ -46,6 +49,7 @@ Connect the repo to Netlify. `netlify.toml` publishes only the `site` folder, so
 | `site/stories/*.json` | One file per story |
 | `maker/server.mjs` | Local server and Gemini request |
 | `maker/story.mjs` | Prompt, tone rules and story checks |
+| `maker/review.mjs` | Spanish check: prompt and quotation check |
 | `maker/public/` | Story maker page |
 
 To give a story its own cover, add an SVG to `site/stories/` and set `"cover": "file-name.svg"` in the story file. Without one it uses `default.svg`.

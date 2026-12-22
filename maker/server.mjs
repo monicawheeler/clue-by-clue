@@ -4,11 +4,13 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { extname, join, normalize, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { LENGTHS, MOODS, SCHEMA, SKILLS, buildPrompt, check, shuffle, slug } from './story.mjs';
+import { REVIEW_SCHEMA, buildReviewPrompt, cleanNotes, quoteNotes } from './review.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 try { process.loadEnvFile(join(root, '.env')); } catch { /* no .env yet: the site still works */ }
 const port = Number(process.env.PORT) || 5173;
 const model = process.env.GEMINI_MODEL || 'gemini-3.1-flash-lite';
+const checkModel = process.env.GEMINI_CHECK_MODEL || 'gemini-3.5-flash';
 const api = process.env.GEMINI_API_BASE || 'https://generativelanguage.googleapis.com/v1beta';
 const storiesDir = process.env.STORIES_DIR || join(root, 'site', 'stories');
 const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml' };
@@ -16,21 +18,16 @@ const hosts = [`localhost:${port}`, `127.0.0.1:${port}`];
 
 class UserError extends Error { constructor(message, status = 400) { super(message); this.status = status; } }
 
-async function generate({ idea, length, mood, skills }) {
+async function askGemini(modelName, prompt, responseSchema) {
   if (!process.env.GEMINI_API_KEY) throw new UserError('No Gemini key found. Copy .env.example to .env, add your key, then restart with npm start.');
-  if (typeof idea !== 'string' || !idea.trim() || idea.length > 600) throw new UserError('Describe the story idea in 600 characters or fewer.');
-  if (!LENGTHS[length] || !MOODS[mood]) throw new UserError('Choose a length and a mood.');
-  const chosen = (Array.isArray(skills) ? skills : []).filter(s => SKILLS.includes(s));
-  if (!chosen.length) throw new UserError('Choose at least one skill.');
-
   let response;
   try {
-    response = await fetch(`${api}/models/${encodeURIComponent(model)}:generateContent`, {
+    response = await fetch(`${api}/models/${encodeURIComponent(modelName)}:generateContent`, {
       method: 'POST',
       headers: { 'content-type': 'application/json', 'x-goog-api-key': process.env.GEMINI_API_KEY },
       body: JSON.stringify({
-        contents: [{ role: 'user', parts: [{ text: buildPrompt({ idea: idea.trim(), length, mood, skills: chosen }) }] }],
-        generationConfig: { responseMimeType: 'application/json', responseSchema: SCHEMA },
+        contents: [{ role: 'user', parts: [{ text: prompt }] }],
+        generationConfig: { responseMimeType: 'application/json', responseSchema },
       }),
       signal: AbortSignal.timeout(180_000),
     });
@@ -41,11 +38,26 @@ async function generate({ idea, length, mood, skills }) {
   if (!response.ok) throw new UserError(`Gemini returned ${response.status}: ${data.error?.message || 'no details'}`, 502);
   const candidate = data.candidates?.[0];
   const raw = candidate?.content?.parts?.filter(p => !p.thought).map(p => p.text || '').join('');
-  if (!raw) throw new UserError(`Gemini sent no story (${candidate?.finishReason || data.promptFeedback?.blockReason || 'no reason given'}). Try a different idea.`, 502);
-  let story;
-  try { story = JSON.parse(raw); } catch { throw new UserError('Gemini sent an incomplete story. Try again, or choose a shorter length.', 502); }
+  if (!raw) throw new UserError(`Gemini sent an empty reply (${candidate?.finishReason || data.promptFeedback?.blockReason || 'no reason given'}). Try again.`, 502);
+  try { return JSON.parse(raw); } catch { throw new UserError('Gemini sent an incomplete reply. Try again, or choose a shorter length.', 502); }
+}
+
+async function generate({ idea, length, mood, skills }) {
+  if (typeof idea !== 'string' || !idea.trim() || idea.length > 600) throw new UserError('Describe the story idea in 600 characters or fewer.');
+  if (!LENGTHS[length] || !MOODS[mood]) throw new UserError('Choose a length and a mood.');
+  const chosen = (Array.isArray(skills) ? skills : []).filter(s => SKILLS.includes(s));
+  if (!chosen.length) throw new UserError('Choose at least one skill.');
+
+  const story = await askGemini(model, buildPrompt({ idea: idea.trim(), length, mood, skills: chosen }), SCHEMA);
   shuffle(story);
   return { story, problems: check(story) };
+}
+
+async function reviewStory({ story }) {
+  const problems = check(story);
+  if (problems.length) throw new UserError(`Fix these first. ${problems.join(' ')}`);
+  const review = await askGemini(checkModel, buildReviewPrompt(story), REVIEW_SCHEMA);
+  return { notes: [...quoteNotes(story), ...cleanNotes(story, review.notes)] };
 }
 
 async function saveStory({ story }) {
@@ -91,6 +103,7 @@ const server = createServer(async (request, response) => {
       const origin = request.headers.origin;
       if (!origin || !hosts.some(h => origin === `http://${h}`) || !request.headers['content-type']?.startsWith('application/json')) throw new UserError('Forbidden', 403);
       if (pathname === '/api/generate') return json(200, await generate(await body(request)));
+      if (pathname === '/api/check') return json(200, await reviewStory(await body(request)));
       if (pathname === '/api/save') return json(200, await saveStory(await body(request)));
       throw new UserError('Not found', 404);
     }
