@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Clue by Clue for grown-ups</title>
+<meta name="apple-mobile-web-app-title" content="Clue by Clue">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#061317">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Barlow+Condensed:wght@600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="grownups.js"></script>
+</head>
+<body>
+<main id="error" role="alert" hidden></main>
+<main id="parent" hidden>
+<header><h1 id="pT">For grown-ups</h1><a id="back" href="./">Open the reading app</a></header>
+<p class="pick"><label for="pick">Story</label> <select id="pick"></select></p>
+<div id="sum"></div>
+<h2>Questions and answer key</h2><ol id="key"></ol>
+<h2>Story, side by side</h2><div id="both"></div>
+<h2>Past quizzes</h2><div id="hist"></div>
+<div class="row" style="margin-top:20px"><button id="copy">Copy results</button><button id="clear" class="alt">Clear all results</button><span id="pMsg" role="status"></span></div>
+</main>
+</body>
+</html>

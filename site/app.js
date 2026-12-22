@@ -1,42 +1,14 @@
 // Reader and quiz. No AI and no network calls beyond this site's own story files.
-const $ = id => document.getElementById(id);
-const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-const es = t => esc(t.es);
-const en = t => esc(t.en);
-const LABELS = ['', 'Right on first try', 'Right after a hint', 'Missed'];
+import { $, count, es, esc, get, load, save as saveState, score, scoresFor as scoreAll } from './shared.js';
 
 let story, stories, state;
-let cameFrom = 'home';
-
-/* ---------- Scoring ---------- */
-const sameSet = (a, b) => a.length === b.length && a.every(x => b.includes(x));
-
-// 0 unanswered, 1 right first try, 2 right after a hint, 3 missed
-function score(question, tries = []) {
-  if (!tries.length) return 0;
-  if (sameSet(tries[0], question.answers)) return 1;
-  if (!tries[1]) return 0;
-  return sameSet(tries[1], question.answers) ? 2 : 3;
-}
-const scoresFor = answers => story.questions.map((q, i) => score(q, answers[i]));
-const count = (scores, value) => scores.filter(s => s === value).length;
-
-/* ---------- Saved progress (this browser only) ---------- */
-const storageKey = () => `clue-by-clue.v1.${story.id}`;
-function load() {
-  state = { cur: 0, ans: [], hist: [], on: false };
-  try { Object.assign(state, JSON.parse(localStorage.getItem(storageKey()) || '{}')); } catch { /* start fresh */ }
-}
-function save() {
-  try { localStorage.setItem(storageKey(), JSON.stringify(state)); } catch { /* storage is blocked or full */ }
-}
+const save = () => saveState(story.id, state);
+const scoresFor = answers => scoreAll(story, answers);
 
 /* ---------- Views ---------- */
 function show(view) {
-  for (const id of ['home', 'play', 'end', 'parent']) $(id).hidden = id !== view;
-  const parentView = view === 'parent';
-  document.documentElement.lang = parentView ? 'en' : 'es';
-  document.title = `${parentView ? `For grown-ups: ${story.title.en}` : story.title.es} | Clue by Clue`;
+  for (const id of ['home', 'play', 'end']) $(id).hidden = id !== view;
+  document.title = `${story.title.es} | Clue by Clue`;
   $('resume').hidden = !state.on;
   $('start').textContent = state.on ? 'Empezar de nuevo' : 'Leer el cuento';
   scrollTo(0, 0);
@@ -143,57 +115,11 @@ $('next').onclick = () => {
   $('endT').focus();
 };
 
-/* ---------- English view for grown-ups ---------- */
-function parentView() {
-  const last = state.hist[0], scores = last && scoresFor(last.ans);
-  const names = (q, picks) => picks.map(j => en(q.options[j])).join(' / ');
-  if (last) {
-    const practice = [...new Set(story.questions.filter((q, i) => scores[i] > 1).map(q => q.skill))];
-    $('sum').innerHTML = `<strong>${count(scores, 1)} of ${scores.length} right on the first try</strong>
-      <p>${count(scores, 2)} more after a hint, ${count(scores, 3)} missed. ${practice.length ? `Practice next: ${esc(practice.join(', '))}.` : 'No weak spots on this one.'}</p>`;
-  } else {
-    $('sum').innerHTML = `<strong>No finished quiz yet</strong><p>Preview the story and answer key below. Results appear here after the last question, on this device only.</p>`;
-  }
-  $('key').innerHTML = story.questions.map((q, i) => `<li>
-    <div class="meta"><span>${esc(q.skill)}</span>${scores ? `<strong>${LABELS[scores[i]]}</strong>` : ''}</div>
-    <h3>${i + 1}. ${en(q.prompt)}</h3>${q.quote ? `<p>${en(q.quote)}</p>` : ''}
-    <p><strong>Answer:</strong> ${names(q, q.answers)}</p>
-    ${scores && scores[i] > 1 ? last.ans[i].map((picks, k) => `<p><strong>Try ${k + 1}:</strong> ${names(q, picks)}</p>`).join('') : ''}
-    <details><summary>All choices and hint</summary>
-      <ul>${q.options.map(o => `<li>${en(o)} <span lang="es">(${es(o)})</span></li>`).join('')}</ul>
-      <p><strong>Hint:</strong> ${en(q.hint)}</p></details></li>`).join('');
-  $('both').innerHTML = story.paragraphs.map(p => `<div class="pair"><p lang="es">${es(p)}</p><p>${en(p)}</p></div>`).join('');
-  $('hist').innerHTML = state.hist.length ? `<ul>${state.hist.map(h => {
-    const s = scoresFor(h.ans);
-    return `<li>${new Date(h.d).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' })}: ${count(s, 1)}/${s.length} first try, ${count(s, 2)} after a hint</li>`;
-  }).join('')}</ul>` : '<p>None yet.</p>';
-  $('copy').hidden = $('clear').hidden = !last;
-  $('clear').textContent = 'Clear all results';
-  $('pMsg').textContent = '';
-  show('parent');
-  $('pT').focus();
-}
-$('copy').onclick = async () => {
-  const scores = scoresFor(state.hist[0].ans);
-  const text = [story.title.en, $('sum').innerText, ...story.questions.map((q, i) => `${i + 1}. ${q.skill}: ${LABELS[scores[i]]}`)].join('\n');
-  try { await navigator.clipboard.writeText(text); $('pMsg').textContent = 'Copied.'; }
-  catch { $('pMsg').textContent = 'Copy was blocked. Select the text above instead.'; }
-};
-$('clear').onclick = () => {
-  if ($('clear').textContent !== 'Tap again to clear') { $('clear').textContent = 'Tap again to clear'; return; }
-  state.hist = []; save(); parentView();
-};
-
 /* ---------- Loading ---------- */
-async function get(path, type = 'json') {
-  const response = await fetch(path);
-  if (!response.ok) throw new Error(`${path}: ${response.status}`);
-  return response[type]();
-}
 async function openStory(id) {
   const entry = stories.find(s => s.id === id) || stories[0];
   story = await get(`stories/${entry.id}.json`);
-  load();
+  state = load(story.id);
   // Covers are files committed to this repo, so they are safe to inline.
   const cover = /^[a-z0-9-]+\.svg$/.test(story.cover || '') ? story.cover : 'default.svg';
   $('cover').innerHTML = await get(`stories/${cover}`, 'text');
@@ -206,7 +132,7 @@ async function openStory(id) {
 }
 function fail(error) {
   console.error(error);
-  for (const id of ['home', 'play', 'end', 'parent']) $(id).hidden = true;
+  for (const id of ['home', 'play', 'end']) $(id).hidden = true;
   $('error').hidden = false;
   $('error').textContent = 'No se pudo abrir el cuento. Revisa la conexión y vuelve a cargar la página.';
 }
@@ -217,9 +143,15 @@ $('go').onclick = quiz;
 $('exit').onclick = $('again').onclick = () => show('home');
 $('tabS').onclick = () => { setTab('s'); scrollTo(0, 0); };
 $('tabQ').onclick = () => { setTab('q'); scrollTo(0, 0); };
-$('toParent').onclick = () => { cameFrom = 'home'; parentView(); };
-$('endParent').onclick = () => { cameFrom = 'end'; parentView(); };
-$('back').onclick = () => show(cameFrom === 'end' && state.hist.length ? 'end' : 'home');
+
+// Hidden door for grown-ups: press and hold the app name for three seconds.
+// Needed on the iPad, where a Home Screen app has no address bar. See README.
+let holding;
+const release = () => clearTimeout(holding);
+$('brand').onpointerdown = () => { release(); holding = setTimeout(() => { location.href = `grownups#${story.id}`; }, 3000); };
+for (const type of ['pointerup', 'pointercancel', 'pointerleave']) $('brand').addEventListener(type, release);
+$('brand').oncontextmenu = event => event.preventDefault();
+
 addEventListener('hashchange', () => openStory(location.hash.slice(1)).catch(fail));
 
 get('stories/index.json').then(list => { stories = list; return openStory(location.hash.slice(1)); }).catch(fail);

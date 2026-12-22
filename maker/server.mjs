@@ -86,6 +86,7 @@ async function serveFile(pathname, response) {
   const base = maker ? join(root, 'maker', 'public') : join(root, 'site');
   let file = maker ? pathname.slice(7) : pathname.slice(1);
   if (!file || file.endsWith('/')) file += 'index.html';
+  if (!extname(file)) file += '.html'; // same short addresses as Netlify: /grownups
   const path = !maker && file.startsWith('stories/') ? normalize(join(storiesDir, file.slice(8))) : normalize(join(base, file));
   const allowed = [base, storiesDir].some(dir => path.startsWith(normalize(dir) + sep));
   if (!allowed || !TYPES[extname(path)]) throw new UserError('Not found', 404);

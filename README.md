@@ -1,6 +1,6 @@
 # Clue by Clue
 
-Suspenseful, age-appropriate mystery stories in Spanish for a fourth-grade immersion student, with reading quizzes, hints and second tries. A "For grown-ups" view shows results, the answer key and a side-by-side translation in English.
+Suspenseful, age-appropriate mystery stories in Spanish for a fourth-grade immersion student, with reading quizzes, hints and second tries. An unlinked page for grown-ups shows results, the answer key and a side-by-side translation in English.
 
 Plain HTML, CSS and JavaScript. No build step and no dependencies.
 
@@ -16,6 +16,12 @@ npm start
 - Story maker: http://localhost:5173/maker/
 
 Run `npm test` to check every story file.
+
+## Grown-ups page
+
+Results, the answer key and the English translation are at `/grownups`. Nothing in the app links to it. On a Home Screen app with no address bar, press and hold the "Clue by Clue" name on the start screen for three seconds.
+
+The page is hidden, not locked. Results show only in the browser or Home Screen app where the quiz was taken.
 
 ## Make a new story
 
