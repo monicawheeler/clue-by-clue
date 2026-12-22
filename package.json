@@ -1,0 +1,12 @@
+{
+  "name": "clue-by-clue",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Mystery stories and reading quizzes for Spanish learners, with an English view for grown-ups",
+  "type": "module",
+  "engines": { "node": ">=20.12" },
+  "scripts": {
+    "start": "node maker/server.mjs",
+    "test": "node --test"
+  }
+}

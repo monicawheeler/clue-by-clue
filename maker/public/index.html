@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Story maker | Clue by Clue</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Barlow+Condensed:wght@600;700&display=swap">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="maker.css">
+<script type="module" src="maker.js"></script>
+</head>
+<body>
+<header><h1>Clue by Clue story maker</h1><a href="/">Open the reading site</a></header>
+<main>
+<form id="ask">
+  <label for="idea">Story idea</label>
+  <textarea id="idea" maxlength="600" required aria-describedby="ideaHelp">A closed arcade where one old VR machine turns on every night at the same time.</textarea>
+  <p id="ideaHelp">Leave out real names, schools and anything personal. This text goes to Google.</p>
+  <div class="row">
+    <div><label for="length">Length</label><select id="length"><option value="short">Short</option><option value="medium" selected>Medium</option><option value="long">Long</option></select></div>
+    <div><label for="mood">Mood</label><select id="mood"><option value="light">Light mystery</option><option value="suspense" selected>Suspense</option><option value="eerie">Eerie</option></select></div>
+  </div>
+  <fieldset><legend>Skills to practice most</legend><div id="skills"></div></fieldset>
+  <button id="make">Write a story</button>
+</form>
+<p id="status" role="status"></p>
+<section id="review" aria-labelledby="rTitle" hidden>
+  <h2 id="rTitle" tabindex="-1"></h2>
+  <ul id="problems"></ul>
+  <div id="story"></div>
+  <h2>Questions</h2>
+  <ol id="questions"></ol>
+  <details><summary>Edit the text</summary>
+    <label for="raw">Story data (JSON)</label>
+    <textarea id="raw" spellcheck="false"></textarea>
+    <button id="apply" type="button" class="alt">Update preview</button>
+  </details>
+  <div class="row"><button id="save" type="button">Approve and save</button><p id="saved" role="status"></p></div>
+</section>
+</main>
+</body>
+</html>

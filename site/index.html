@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Clue by Clue</title>
+<meta name="apple-mobile-web-app-title" content="Clue by Clue">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#061317">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Barlow+Condensed:wght@600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main id="error" role="alert" hidden></main>
+<main id="home" hidden>
+<div class="hero">
+<div id="cover"></div>
+<div class="in">
+<p class="brand" lang="en">Clue by Clue</p>
+<h1 id="hTitle"></h1>
+<p id="hIntro"></p>
+<div class="row"><button id="start">Leer el cuento</button><button id="resume" class="alt" hidden>Seguir donde me quedé</button><button id="toParent" class="alt" lang="en">For grown-ups</button></div>
+</div>
+</div>
+<section id="more" aria-labelledby="moreT" hidden><h2 id="moreT">Más cuentos</h2><ul id="list"></ul></section>
+</main>
+
+<main id="play" data-mode="read" data-tab="q" hidden>
+<div class="bar"><button id="exit">Inicio</button><span id="steps"></span><div class="row tabs" id="tabs"><button id="tabS" aria-pressed="false">Cuento</button><button id="tabQ" aria-pressed="true">Pregunta</button></div></div>
+<section id="story" tabindex="-1" aria-labelledby="sTitle"><h2 id="sTitle" tabindex="-1"></h2><ol id="paras"></ol><p id="goWrap"><button id="go">Ir a las preguntas</button></p></section>
+<section id="quiz" aria-label="Preguntas"><form id="form"></form><div id="fb" role="status"></div><button id="next" hidden></button></section>
+</main>
+
+<main id="end" hidden>
+<h2 id="endT" tabindex="-1">Misterio resuelto</h2><p id="endP"></p>
+<div class="row"><button id="again">Volver al inicio</button><button id="endParent" class="alt" lang="en">For grown-ups</button></div>
+</main>
+
+<main id="parent" lang="en" hidden>
+<header><h1 id="pT" tabindex="-1">For grown-ups</h1><button id="back" class="alt">Back to the story</button></header>
+<div id="sum"></div>
+<h2>Questions and answer key</h2><ol id="key"></ol>
+<h2>Story, side by side</h2><div id="both"></div>
+<h2>Past quizzes</h2><div id="hist"></div>
+<div class="row" style="margin-top:20px"><button id="copy">Copy results</button><button id="clear" class="alt">Clear all results</button><span id="pMsg" role="status"></span></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="Una puerta entreabierta al final de un pasillo oscuro deja salir la luz">
+<path d="M-20-900h1040v1420H-20z" fill="#0d262d"/><path d="M-20-900 380 40V360L-20 520zM1020-900 860 40V360l160 160z" fill="#0a1e24"/>
+<path d="M-20 520 380 360H860l160 160z" fill="#061317"/><path d="M590 360 480 520H860L680 360z" fill="#f3e6b8" opacity=".35"/>
+<path d="M550 100h140v260H550z" fill="#f3e6b8"/><path d="M550 100l84 22v248l-84-10z" fill="#173b43"/><circle cx="620" cy="248" r="6" fill="#ff6b4a"/><path d="M538 88h164v272h-12V100H550v260h-12z" fill="#07181c"/>
+</svg>

@@ -1,0 +1,13 @@
+[
+  {
+    "id": "jugador-sin-nombre",
+    "title": {
+      "es": "El jugador sin nombre",
+      "en": "The Player with No Name"
+    },
+    "intro": {
+      "es": "Una base submarina abandonada. Un solo jugador conectado. Entonces, el número cambia.",
+      "en": "An abandoned undersea base. Only one player online. Then the number changes."
+    }
+  }
+]

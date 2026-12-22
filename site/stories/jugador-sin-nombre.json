@@ -1,0 +1,373 @@
+{
+  "id": "jugador-sin-nombre",
+  "cover": "jugador-sin-nombre.svg",
+  "title": {
+    "es": "El jugador sin nombre",
+    "en": "The Player with No Name"
+  },
+  "intro": {
+    "es": "Una base submarina abandonada. Un solo jugador conectado. Entonces, el número cambia.",
+    "en": "An abandoned undersea base. Only one player online. Then the number changes."
+  },
+  "paragraphs": [
+    {
+      "es": "A las nueve de la noche, Mateo se puso el casco y entró en Estación Eclipse, un juego de misterio en una base submarina abandonada. En la esquina de la pantalla leyó: «Jugadores conectados: 1». Estaba solo.",
+      "en": "At nine o'clock at night, Mateo put on the headset and entered Eclipse Station, a mystery game set in an abandoned undersea base. In the corner of the screen he read: \"Players online: 1.\" He was alone."
+    },
+    {
+      "es": "Avanzó por un pasillo oscuro. El agua golpeaba los cristales y algo metálico crujía a lo lejos. Entonces, el número cambió: «Jugadores conectados: 2». El segundo jugador no tenía nombre.",
+      "en": "He moved down a dark hallway. Water beat against the windows and something metallic creaked in the distance. Then the number changed: \"Players online: 2.\" The second player had no name."
+    },
+    {
+      "es": "A Mateo se le erizó la piel. Una a una, las luces del pasillo se apagaron. Solo quedó encendida la última. Debajo había un mensaje escrito en la pared: «NO ABRAS LA PUERTA 9».",
+      "en": "Mateo got goosebumps. One by one, the hallway lights went out. Only the last one stayed on. Beneath it was a message written on the wall: \"DO NOT OPEN DOOR 9.\""
+    },
+    {
+      "es": "«Alguien quiere asustarme», pensó, molesto. Podía quitarse el casco y olvidarse del asunto. Pero quería saber quién estaba detrás de aquello.",
+      "en": "\"Someone is trying to scare me,\" he thought, annoyed. He could take off the headset and forget about it. But he wanted to know who was behind this."
+    },
+    {
+      "es": "En la sala de control encontró otro mensaje: «CUIDADO CON LA ESCALERA». Mateo la iluminó con su linterna. Le faltaban tres escalones. Si hubiera subido, habría perdido la partida.",
+      "en": "In the control room he found another message: \"WATCH OUT FOR THE STAIRS.\" Mateo lit them up with his flashlight. Three steps were missing. If he had gone up, he would have lost the game."
+    },
+    {
+      "es": "Mateo abrió el mapa y buscó la puerta 9. Un aviso parpadeaba en rojo: «Error. Esta sala borra las partidas guardadas». Entonces lo entendió. Los mensajes no eran amenazas. Eran advertencias.",
+      "en": "Mateo opened the map and looked for door 9. A red notice was flashing: \"Error. This room erases saved games.\" Then he understood. The messages weren't threats. They were warnings."
+    },
+    {
+      "es": "—¿Quién eres? —preguntó. Las letras tardaron en aparecer: «Yo era la guía de esta estación. Cambiaron el juego y borraron mi nombre. Sigo avisando a los jugadores, pero todos huyen de mí».",
+      "en": "\"Who are you?\" he asked. The letters took a while to appear: \"I was the guide for this station. They changed the game and erased my name. I keep warning the players, but they all run away from me.\""
+    },
+    {
+      "es": "Mateo sintió vergüenza. Él también había pensado lo peor. —Voy a encontrar tu nombre —prometió.",
+      "en": "Mateo felt ashamed. He had thought the worst, too. \"I'm going to find your name,\" he promised."
+    },
+    {
+      "es": "Revisó los archivos antiguos de la estación, uno por uno. Casi al final apareció una nota de los creadores del juego: «Guía de la estación: Vera».",
+      "en": "He went through the station's old files, one by one. Near the end, a note from the game's creators appeared: \"Station guide: Vera.\""
+    },
+    {
+      "es": "Mateo quiso devolverle el nombre, pero la computadora le pidió una clave. No la sabía. Detrás de él, cuatro números brillaron en la pared. Vera sí la recordaba.",
+      "en": "Mateo wanted to give her back her name, but the computer asked him for a password. He didn't know it. Behind him, four numbers glowed on the wall. Vera did remember it."
+    },
+    {
+      "es": "Escribió los números y esperó. No pasó nada. Luego, las luces se encendieron por toda la estación. Al otro lado del cristal, una ballena enorme cruzó el agua oscura en silencio.",
+      "en": "He typed in the numbers and waited. Nothing happened. Then the lights came on all over the station. On the other side of the glass, an enormous whale crossed the dark water in silence."
+    },
+    {
+      "es": "Mateo miró la esquina de la pantalla: «Jugadores conectados: 2. Mateo y Vera». En la pared apareció un último mensaje: «Fuiste el primero que se quedó a leer».",
+      "en": "Mateo looked at the corner of the screen: \"Players online: 2. Mateo and Vera.\" One last message appeared on the wall: \"You were the first one who stayed to read.\""
+    }
+  ],
+  "questions": [
+    {
+      "skill": "Key details: who did what",
+      "prompt": {
+        "es": "¿Cuáles son las dos cosas que Vera hace por Mateo?",
+        "en": "What are the two things that Vera does for Mateo?"
+      },
+      "options": [
+        {
+          "es": "Le avisa de que la escalera es peligrosa.",
+          "en": "She warns him that the stairs are dangerous."
+        },
+        {
+          "es": "Repara los escalones que faltan.",
+          "en": "She repairs the missing steps."
+        },
+        {
+          "es": "Encuentra la nota de los creadores.",
+          "en": "She finds the creators' note."
+        },
+        {
+          "es": "Le da los números que pide la computadora.",
+          "en": "She gives him the numbers the computer asks for."
+        },
+        {
+          "es": "Le presta una linterna.",
+          "en": "She lends him a flashlight."
+        }
+      ],
+      "answers": [
+        0,
+        3
+      ],
+      "paragraph": 10,
+      "hint": {
+        "es": "Separa lo que hace Vera de lo que hace Mateo. Lee los párrafos 5 y 10.",
+        "en": "Separate what Vera does from what Mateo does. Read paragraphs 5 and 10."
+      },
+      "why": {
+        "es": "Vera escribe el aviso de la escalera (párrafo 5) y muestra los cuatro números (párrafo 10).",
+        "en": "Vera writes the warning about the stairs (paragraph 5) and shows the four numbers (paragraph 10)."
+      }
+    },
+    {
+      "skill": "Tracking feelings",
+      "prompt": {
+        "es": "¿Cómo cambia lo que siente Mateo desde el párrafo 4 hasta el párrafo 8?",
+        "en": "How do Mateo's feelings change from paragraph 4 to paragraph 8?"
+      },
+      "options": [
+        {
+          "es": "Primero está orgulloso y después está aburrido.",
+          "en": "First he is proud and then he is bored."
+        },
+        {
+          "es": "Está molesto en los dos párrafos.",
+          "en": "He is annoyed in both paragraphs."
+        },
+        {
+          "es": "Primero está molesto y después está avergonzado.",
+          "en": "First he is annoyed and then he is ashamed."
+        },
+        {
+          "es": "Primero está triste y después está furioso.",
+          "en": "First he is sad and then he is furious."
+        }
+      ],
+      "answers": [
+        2
+      ],
+      "paragraph": 8,
+      "hint": {
+        "es": "Busca una palabra en el párrafo 4 que diga cómo se siente. Luego lee la primera oración del párrafo 8.",
+        "en": "Find a word in paragraph 4 that tells how he feels. Then read the first sentence of paragraph 8."
+      },
+      "why": {
+        "es": "En el párrafo 4 cree que alguien lo quiere asustar. En el párrafo 8 siente vergüenza por haber pensado mal.",
+        "en": "In paragraph 4 he thinks someone is trying to scare him. In paragraph 8 he feels ashamed for thinking badly of her."
+      }
+    },
+    {
+      "skill": "Word meaning in context",
+      "prompt": {
+        "es": "¿Qué significa la palabra «clave» en esta oración?",
+        "en": "What does the word \"clave\" mean in this sentence?"
+      },
+      "quote": {
+        "es": "«La computadora le pidió una clave».",
+        "en": "\"The computer asked him for a clave.\""
+      },
+      "options": [
+        {
+          "es": "signo que se escribe al principio de la música",
+          "en": "a sign written at the beginning of music"
+        },
+        {
+          "es": "código secreto que permite entrar",
+          "en": "a secret code that lets you in"
+        },
+        {
+          "es": "idea más importante de un texto",
+          "en": "the most important idea in a text"
+        },
+        {
+          "es": "instrumento musical con teclado",
+          "en": "a musical instrument with a keyboard"
+        }
+      ],
+      "answers": [
+        1
+      ],
+      "paragraph": 10,
+      "hint": {
+        "es": "«Clave» tiene varios significados. En el párrafo 10, ¿qué aparece en la pared?",
+        "en": "\"Clave\" has several meanings. In paragraph 10, what appears on the wall?"
+      },
+      "why": {
+        "es": "Son cuatro números que Mateo necesita para cambiar los datos: un código.",
+        "en": "It is four numbers that Mateo needs to change the data: a code."
+      }
+    },
+    {
+      "skill": "Key details: who did what",
+      "prompt": {
+        "es": "¿Quién descubre el nombre de Vera y cómo?",
+        "en": "Who discovers Vera's name, and how?"
+      },
+      "options": [
+        {
+          "es": "Vera, porque lo recuerda al final.",
+          "en": "Vera, because she remembers it at the end."
+        },
+        {
+          "es": "Los creadores, porque vuelven al juego.",
+          "en": "The creators, because they return to the game."
+        },
+        {
+          "es": "Mateo, porque abre la puerta 9.",
+          "en": "Mateo, because he opens door 9."
+        },
+        {
+          "es": "Mateo, porque revisa los archivos antiguos.",
+          "en": "Mateo, because he goes through the old files."
+        }
+      ],
+      "answers": [
+        3
+      ],
+      "paragraph": 9,
+      "hint": {
+        "es": "Vera recuerda una cosa, pero no es su nombre. Lee el párrafo 9.",
+        "en": "Vera remembers one thing, but it isn't her name. Read paragraph 9."
+      },
+      "why": {
+        "es": "Mateo lee los archivos uno por uno hasta encontrar la nota. Vera recuerda la clave, no el nombre.",
+        "en": "Mateo reads the files one by one until he finds the note. Vera remembers the password, not the name."
+      }
+    },
+    {
+      "skill": "Figurative language",
+      "prompt": {
+        "es": "¿Qué indica esta oración acerca de Mateo?",
+        "en": "What does this sentence show about Mateo?"
+      },
+      "quote": {
+        "es": "«A Mateo se le erizó la piel».",
+        "en": "\"Mateo got goosebumps.\""
+      },
+      "options": [
+        {
+          "es": "que se asustó",
+          "en": "that he got scared"
+        },
+        {
+          "es": "que se lastimó",
+          "en": "that he got hurt"
+        },
+        {
+          "es": "que tenía calor",
+          "en": "that he was hot"
+        },
+        {
+          "es": "que se estaba divirtiendo mucho",
+          "en": "that he was having a lot of fun"
+        }
+      ],
+      "answers": [
+        0
+      ],
+      "paragraph": 3,
+      "hint": {
+        "es": "Fíjate en lo que acaba de pasar al final del párrafo 2.",
+        "en": "Notice what has just happened at the end of paragraph 2."
+      },
+      "why": {
+        "es": "Creía estar solo y aparece un jugador sin nombre. Es una reacción de miedo.",
+        "en": "He thought he was alone and a player with no name appears. It is a reaction of fear."
+      }
+    },
+    {
+      "skill": "Cause and effect",
+      "prompt": {
+        "es": "¿Qué hace que Mateo cambie de opinión sobre los mensajes?",
+        "en": "What makes Mateo change his mind about the messages?"
+      },
+      "options": [
+        {
+          "es": "Ve pasar una ballena enorme.",
+          "en": "He sees an enormous whale go by."
+        },
+        {
+          "es": "Las luces se apagan una a una.",
+          "en": "The lights go out one by one."
+        },
+        {
+          "es": "Descubre que los peligros son reales.",
+          "en": "He discovers that the dangers are real."
+        },
+        {
+          "es": "Otro jugador se lo explica.",
+          "en": "Another player explains it to him."
+        }
+      ],
+      "answers": [
+        2
+      ],
+      "paragraph": 6,
+      "hint": {
+        "es": "¿Qué encuentra en la escalera? ¿Qué dice el mapa? Lee los párrafos 5 y 6.",
+        "en": "What does he find on the stairs? What does the map say? Read paragraphs 5 and 6."
+      },
+      "why": {
+        "es": "A la escalera le faltan escalones y la puerta 9 borra partidas. Los mensajes decían la verdad.",
+        "en": "The stairs are missing steps and door 9 erases games. The messages were telling the truth."
+      }
+    },
+    {
+      "skill": "Theme",
+      "prompt": {
+        "es": "¿Cuál es el tema de esta historia?",
+        "en": "What is the theme of this story?"
+      },
+      "options": [
+        {
+          "es": "Las máquinas son más listas que las personas.",
+          "en": "Machines are smarter than people."
+        },
+        {
+          "es": "Conviene entender a alguien antes de juzgarlo.",
+          "en": "It is wise to understand someone before judging them."
+        },
+        {
+          "es": "Hay que obedecer siempre los carteles.",
+          "en": "You must always obey signs."
+        },
+        {
+          "es": "Los juegos antiguos son mejores que los nuevos.",
+          "en": "Old games are better than new ones."
+        }
+      ],
+      "answers": [
+        1
+      ],
+      "paragraph": 8,
+      "hint": {
+        "es": "¿Qué pensó Mateo al principio y qué aprendió después? Lee los párrafos 4 y 8.",
+        "en": "What did Mateo think at first, and what did he learn later? Read paragraphs 4 and 8."
+      },
+      "why": {
+        "es": "Mateo pensó lo peor de Vera, pero ella intentaba ayudarlo.",
+        "en": "Mateo thought the worst of Vera, but she was trying to help him."
+      }
+    },
+    {
+      "skill": "Best evidence",
+      "prompt": {
+        "es": "¿Qué cita apoya mejor el tema de la pregunta 7?",
+        "en": "Which quotation best supports the theme in question 7?"
+      },
+      "options": [
+        {
+          "es": "«El agua golpeaba los cristales».",
+          "en": "\"Water beat against the windows.\""
+        },
+        {
+          "es": "«Le faltaban tres escalones».",
+          "en": "\"Three steps were missing.\""
+        },
+        {
+          "es": "«Escribió los números y esperó».",
+          "en": "\"He typed in the numbers and waited.\""
+        },
+        {
+          "es": "«Los mensajes no eran amenazas. Eran advertencias».",
+          "en": "\"The messages weren't threats. They were warnings.\""
+        }
+      ],
+      "answers": [
+        3
+      ],
+      "paragraph": 6,
+      "hint": {
+        "es": "Busca el momento en que Mateo se da cuenta de que estaba equivocado. Lee el párrafo 6.",
+        "en": "Look for the moment when Mateo realizes he was wrong. Read paragraph 6."
+      },
+      "why": {
+        "es": "Esa cita muestra que su primera idea sobre los mensajes era falsa.",
+        "en": "That quotation shows that his first idea about the messages was false."
+      }
+    }
+  ]
+}

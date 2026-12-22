@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="Pasillo oscuro de una base submarina. Una sola lámpara ilumina un aviso en la pared: No abras la puerta 9. Un jugador con casco lo mira. Detrás de una ventana redonda pasa una ballena.">
+<defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b8088"/><stop offset="1" stop-color="#0b3540"/></linearGradient><clipPath id="win"><circle cx="745" cy="225" r="180"/></clipPath><linearGradient id="ray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3e6b8" stop-opacity=".55"/><stop offset="1" stop-color="#f3e6b8" stop-opacity=".06"/></linearGradient></defs>
+<path d="M-20-900h1040v1360H-20z" fill="#0d262d"/>
+<g stroke="#07181c" stroke-width="5"><path d="M225-900V445M510-900V445M960-900V445M-20 40H1020M-20-260H1020M-20-560H1020"/></g>
+<path d="M60 445V160q0-40 40-40h50q40 0 40 40v285z" fill="#173b43" stroke="#07181c" stroke-width="8"/><text x="125" y="265" text-anchor="middle" font-family="'Barlow Condensed',Arial,sans-serif" font-weight="700" font-size="100" fill="#4d7a80">9</text><circle cx="125" cy="92" r="9" fill="#ff6b4a"/><path d="M160 320h18v36h-18z" fill="#07181c"/>
+<circle cx="745" cy="225" r="204" fill="#07181c"/><circle cx="745" cy="225" r="194" fill="#234f57"/>
+<g clip-path="url(#win)"><path d="M560 40h370v370H560z" fill="url(#sea)"/><path d="M640 40h50l-90 370h-90zM790 40h40l-40 370h-90z" fill="#8fd0cd" opacity=".16"/>
+<g id="whale"><path d="M590 240C600 190 670 168 745 178C810 186 850 214 886 208C898 190 916 180 934 182C928 198 920 208 910 216C922 226 928 238 930 252C912 250 898 240 888 228C850 254 790 284 715 284C640 284 586 274 590 240Z" fill="#082a33"/><path d="M596 252C640 262 700 262 750 254C730 276 690 284 650 281C616 278 596 270 596 252Z" fill="#3f7c84"/><path d="M700 268q18 34 58 44q-4-32-26-50z" fill="#051d24"/><circle cx="636" cy="238" r="4" fill="#d7efe9"/></g>
+<g fill="#b9e2dd"><circle cx="622" cy="330" r="5"/><circle cx="640" cy="352" r="3"/><circle cx="870" cy="110" r="5"/><circle cx="848" cy="350" r="4"/></g></g>
+<g fill="#07181c"><circle cx="745" cy="26" r="7"/><circle cx="745" cy="424" r="7"/><circle cx="546" cy="225" r="7"/><circle cx="944" cy="225" r="7"/></g>
+<path d="M340 58 235 445H505L400 58Z" fill="url(#ray)"/>
+<g fill="#07181c"><path d="M367-900h6V34h-6zM330 58q4-32 40-32t40 32zM125-900h0"/></g><path d="M340 58h60q-30 18-60 0z" fill="#fff3c4"/>
+<g font-family="'Barlow Condensed',Arial,sans-serif" font-weight="700" text-anchor="middle" fill="#fff0c2"><text x="370" y="134" font-size="36">NO ABRAS</text><text x="370" y="174" font-size="36">LA PUERTA 9</text></g>
+<path d="M-20 445h1040v80H-20z" fill="#061317"/><ellipse cx="372" cy="457" rx="150" ry="11" fill="#6b6b52" opacity=".55"/>
+<g fill="#030b0d"><path d="M470 462l6-92q-14-8-13-34l3-46q3-26 32-26t33 26l5 52q0 20-11 28l7 92h-24l-9-78-8 78z"/><circle cx="496" cy="236" r="27"/></g><path d="M462 224h28v24h-28q-6 0-6-6v-12q0-6 6-6z" fill="#35646c"/><path d="M490 230l32 2v7l-32-1z" fill="#35646c"/><path d="M456 230v12" stroke="#ff6b4a" stroke-width="4"/><path d="M466 292q-2 22-1 44" stroke="#c9b98a" stroke-width="3" fill="none"/>
+</svg>
