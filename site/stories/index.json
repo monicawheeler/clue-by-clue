@@ -1,5 +1,16 @@
 [
   {
+    "id": "maquina-de-medianoche",
+    "title": {
+      "es": "La máquina de medianoche",
+      "en": "The Midnight Machine"
+    },
+    "intro": {
+      "es": "El viejo salón de juegos parece vacío, pero algo sucede cuando todos se van. Sofía decide descubrir el secreto.",
+      "en": "The old arcade seems empty, but something happens when everyone leaves. Sofia decides to uncover the secret."
+    }
+  },
+  {
     "id": "jugador-sin-nombre",
     "title": {
       "es": "El jugador sin nombre",

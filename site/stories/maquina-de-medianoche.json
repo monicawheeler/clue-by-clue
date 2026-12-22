@@ -1,0 +1,359 @@
+{
+  "id": "maquina-de-medianoche",
+  "title": {
+    "es": "La máquina de medianoche",
+    "en": "The Midnight Machine"
+  },
+  "intro": {
+    "es": "El viejo salón de juegos parece vacío, pero algo sucede cuando todos se van. Sofía decide descubrir el secreto.",
+    "en": "The old arcade seems empty, but something happens when everyone leaves. Sofia decides to uncover the secret."
+  },
+  "paragraphs": [
+    {
+      "es": "El salón de juegos cerraba a las ocho. A esa hora, las luces se apagaban y el silencio reinaba.",
+      "en": "The arcade closed at eight o'clock. At that hour, the lights went out and silence reigned."
+    },
+    {
+      "es": "Sofía trabajaba en la limpieza. Ella conocía cada rincón de aquel lugar oscuro y solitario.",
+      "en": "Sofia worked in cleaning. She knew every corner of that dark and lonely place."
+    },
+    {
+      "es": "Cada noche, a las doce, una máquina de realidad virtual se encendía sola. Emitía una luz azul brillante.",
+      "en": "Every night, at twelve, a virtual reality machine turned on by itself. It emitted a bright blue light."
+    },
+    {
+      "es": "La pantalla mostraba un bosque antiguo. Árboles verdes se movían con un viento que nadie sentía.",
+      "en": "The screen showed an ancient forest. Green trees moved with a wind that no one felt."
+    },
+    {
+      "es": "Sofía se acercó con cuidado. Quería saber quién encendía la máquina sin usar llaves ni cables.",
+      "en": "Sofia approached carefully. She wanted to know who turned on the machine without using keys or wires."
+    },
+    {
+      "es": "Observó el suelo. Había unas pequeñas marcas de arena cerca de la base del aparato.",
+      "en": "She observed the floor. There were some small sand marks near the base of the device."
+    },
+    {
+      "es": "—¿Hay alguien ahí? —preguntó Sofía, pero solo recibió el eco de su propia voz como respuesta.",
+      "en": "—Is there anyone there? —Sofia asked, but she only received the echo of her own voice as an answer."
+    },
+    {
+      "es": "Miró el techo. Había una rendija pequeña. Un poco de arena caía desde allí cada noche.",
+      "en": "She looked at the ceiling. There was a small crack. A little bit of sand fell from there every night."
+    },
+    {
+      "es": "Sofía notó un temporizador oculto bajo el polvo. Estaba conectado a la ventana del techo.",
+      "en": "Sofia noticed a hidden timer under the dust. It was connected to the window in the ceiling."
+    },
+    {
+      "es": "La arena en el reloj de cristal se deslizaba hacia abajo. Cuando la arena terminaba, el circuito se activaba.",
+      "en": "The sand in the glass clock slid downward. When the sand finished, the circuit activated."
+    },
+    {
+      "es": "Ella comprendió la verdad. No era un fantasma, era un sistema antiguo hecho para durar siempre.",
+      "en": "She understood the truth. It was not a ghost, it was an old system made to last forever."
+    },
+    {
+      "es": "Sofía sonrió y se alejó. La máquina seguía funcionando, brillando en la oscuridad de la noche.",
+      "en": "Sofia smiled and walked away. The machine kept running, shining in the darkness of the night."
+    }
+  ],
+  "questions": [
+    {
+      "skill": "Key details: who did what",
+      "prompt": {
+        "es": "¿Qué trabajo realiza Sofía en el salón de juegos?",
+        "en": "What job does Sofia perform in the arcade?"
+      },
+      "options": [
+        {
+          "es": "Limpiar el establecimiento",
+          "en": "Clean the establishment"
+        },
+        {
+          "es": "Vigilar la puerta principal",
+          "en": "Guard the front door"
+        },
+        {
+          "es": "Vender boletos de juegos",
+          "en": "Sell game tickets"
+        },
+        {
+          "es": "Reparar máquinas rotas",
+          "en": "Repair broken machines"
+        }
+      ],
+      "answers": [
+        0
+      ],
+      "paragraph": 2,
+      "hint": {
+        "es": "Mira el segundo párrafo para ver qué hace Sofía allí.",
+        "en": "Look at the second paragraph to see what Sofia does there."
+      },
+      "why": {
+        "es": "El texto dice explícitamente que ella trabajaba en la limpieza.",
+        "en": "The text explicitly says that she worked in cleaning."
+      }
+    },
+    {
+      "skill": "Tracking feelings",
+      "prompt": {
+        "es": "¿Cómo se siente Sofía al final de la historia?",
+        "en": "How does Sofia feel at the end of the story?"
+      },
+      "options": [
+        {
+          "es": "Tiene mucho miedo",
+          "en": "She is very afraid"
+        },
+        {
+          "es": "Siente gran curiosidad",
+          "en": "She feels great curiosity"
+        },
+        {
+          "es": "Se siente tranquila",
+          "en": "She feels calm"
+        },
+        {
+          "es": "Está muy confundida",
+          "en": "She is very confused"
+        }
+      ],
+      "answers": [
+        2
+      ],
+      "paragraph": 12,
+      "hint": {
+        "es": "Busca la reacción de Sofía en el último párrafo.",
+        "en": "Look for Sofia's reaction in the last paragraph."
+      },
+      "why": {
+        "es": "Dice que ella sonrió y se alejó, lo que indica paz al saber la verdad.",
+        "en": "It says she smiled and walked away, which indicates peace upon knowing the truth."
+      }
+    },
+    {
+      "skill": "Word meaning in context",
+      "prompt": {
+        "es": "En la historia, se menciona que hay un «reloj» de cristal. ¿Qué significa la palabra en este contexto?",
+        "en": "In the story, it is mentioned there is a crystal 'reloj'. What does the word mean in this context?"
+      },
+      "options": [
+        {
+          "es": "Un mecanismo complejo de metal",
+          "en": "A complex metal mechanism"
+        },
+        {
+          "es": "Un objeto de arena para medir tiempo",
+          "en": "A sand object to measure time"
+        },
+        {
+          "es": "Una joya decorativa de lujo",
+          "en": "A luxury decorative jewel"
+        },
+        {
+          "es": "Un aparato para ver la hora exacta",
+          "en": "A device to see the exact time"
+        }
+      ],
+      "answers": [
+        1
+      ],
+      "paragraph": 10,
+      "hint": {
+        "es": "Considera que el objeto contiene arena que se desliza hacia abajo.",
+        "en": "Consider that the object contains sand that slides downward."
+      },
+      "why": {
+        "es": "Se describe como un reloj de cristal con arena, por tanto es un reloj de arena.",
+        "en": "It is described as a crystal clock with sand, therefore it is an hourglass."
+      }
+    },
+    {
+      "skill": "Understanding a character",
+      "prompt": {
+        "es": "¿Qué demuestra Sofía sobre su personalidad?",
+        "en": "What does Sofia demonstrate about her personality?"
+      },
+      "options": [
+        {
+          "es": "Es observadora y analítica",
+          "en": "She is observant and analytical"
+        },
+        {
+          "es": "Es impaciente y ruidosa",
+          "en": "She is impatient and loud"
+        },
+        {
+          "es": "Es muy supersticiosa",
+          "en": "She is very superstitious"
+        },
+        {
+          "es": "Es negligente con su trabajo",
+          "en": "She is negligent with her work"
+        }
+      ],
+      "answers": [
+        0
+      ],
+      "paragraph": 9,
+      "hint": {
+        "es": "Fíjate en cómo encuentra la explicación del misterio.",
+        "en": "Notice how she finds the explanation to the mystery."
+      },
+      "why": {
+        "es": "Ella investiga, observa el techo y conecta las piezas del rompecabezas.",
+        "en": "She investigates, observes the ceiling, and connects the pieces of the puzzle."
+      }
+    },
+    {
+      "skill": "Cause and effect",
+      "prompt": {
+        "es": "¿Qué causa que la máquina se encienda a medianoche?",
+        "en": "What causes the machine to turn on at midnight?"
+      },
+      "options": [
+        {
+          "es": "La caída total de la arena",
+          "en": "The total fall of the sand"
+        },
+        {
+          "es": "Un fantasma que vive dentro",
+          "en": "A ghost that lives inside"
+        },
+        {
+          "es": "El viento que mueve los árboles",
+          "en": "The wind that moves the trees"
+        },
+        {
+          "es": "Sofía pulsa un botón oculto",
+          "en": "Sofia presses a hidden button"
+        }
+      ],
+      "answers": [
+        0
+      ],
+      "paragraph": 10,
+      "hint": {
+        "es": "Revisa qué pasa cuando la arena termina de caer.",
+        "en": "Review what happens when the sand finishes falling."
+      },
+      "why": {
+        "es": "El párrafo explica que cuando la arena termina, el circuito se activa.",
+        "en": "The paragraph explains that when the sand finishes, the circuit activates."
+      }
+    },
+    {
+      "skill": "Key details: who did what",
+      "prompt": {
+        "es": "¿Qué objeto se ve en la pantalla de la máquina?",
+        "en": "What object is seen on the machine's screen?"
+      },
+      "options": [
+        {
+          "es": "Una luz azul brillante",
+          "en": "A bright blue light"
+        },
+        {
+          "es": "Un bosque antiguo",
+          "en": "An ancient forest"
+        },
+        {
+          "es": "Un salón de juegos",
+          "en": "An arcade"
+        },
+        {
+          "es": "Un reloj de cristal",
+          "en": "A crystal clock"
+        }
+      ],
+      "answers": [
+        1
+      ],
+      "paragraph": 4,
+      "hint": {
+        "es": "Lee la descripción de la pantalla en el cuarto párrafo.",
+        "en": "Read the description of the screen in the fourth paragraph."
+      },
+      "why": {
+        "es": "El texto menciona claramente que la pantalla mostraba un bosque antiguo.",
+        "en": "The text clearly mentions the screen showed an ancient forest."
+      }
+    },
+    {
+      "skill": "Theme",
+      "prompt": {
+        "es": "¿Cuál de estas opciones describe mejor el misterio de la historia?",
+        "en": "Which of these options best describes the mystery of the story?"
+      },
+      "options": [
+        {
+          "es": "Un mecanismo técnico programado",
+          "en": "A programmed technical mechanism"
+        },
+        {
+          "es": "Un fenómeno paranormal inexplicable",
+          "en": "An inexplicable paranormal phenomenon"
+        },
+        {
+          "es": "Un mensaje secreto del pasado",
+          "en": "A secret message from the past"
+        },
+        {
+          "es": "Un juego de realidad virtual prohibido",
+          "en": "A forbidden virtual reality game"
+        }
+      ],
+      "answers": [
+        0
+      ],
+      "paragraph": 11,
+      "hint": {
+        "es": "Sofía descarta la idea de que sea un fantasma.",
+        "en": "Sofia discards the idea that it is a ghost."
+      },
+      "why": {
+        "es": "Sofía concluye que no es un fantasma, sino un sistema automático.",
+        "en": "Sofia concludes it is not a ghost, but an automatic system."
+      }
+    },
+    {
+      "skill": "Best evidence",
+      "prompt": {
+        "es": "¿Qué pista encontró Sofía en el suelo que explicaba la arena?",
+        "en": "What clue did Sofia find on the floor that explained the sand?"
+      },
+      "options": [
+        {
+          "es": "Las marcas cerca de la base",
+          "en": "The marks near the base"
+        },
+        {
+          "es": "Un cable suelto debajo",
+          "en": "A loose wire underneath"
+        },
+        {
+          "es": "Un reloj de cristal vacío",
+          "en": "An empty crystal clock"
+        },
+        {
+          "es": "La ventana del techo rota",
+          "en": "The broken roof window"
+        }
+      ],
+      "answers": [
+        0
+      ],
+      "paragraph": 6,
+      "hint": {
+        "es": "Busca la observación que hizo Sofía sobre el suelo cerca de la máquina.",
+        "en": "Look for the observation Sofia made about the floor near the machine."
+      },
+      "why": {
+        "es": "El párrafo seis menciona las marcas de arena cerca de la base.",
+        "en": "Paragraph six mentions the sand marks near the base."
+      }
+    }
+  ]
+}
